@@ -33,6 +33,8 @@ def build(results):
 
     for name in ("app.css", "app.js"):
         shutil.copyfile(WEB / name, docs / "assets" / name)
+    if (WEB / "og.png").exists():  # link-preview image (LinkedIn, Slack, X...)
+        shutil.copyfile(WEB / "og.png", docs / "og.png")
     page = (WEB / "index.html").read_text(encoding="utf-8")
     page = page.replace("__SUMMARY__", json.dumps(summary, separators=(",", ":")).replace("</", "<\\/"))
     page = page.replace("__VERSION__", version)
