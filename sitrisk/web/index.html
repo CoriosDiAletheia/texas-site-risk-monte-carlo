@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drop a pin in Texas: how often does a Phase I search find a listed site?</title>
+<meta name="description" content="A Monte Carlo simulation of 120,000 random sites in Texas' six largest cities, measured against ASTM E1527-21 search distances with public TCEQ and EPA records.">
+<meta property="og:title" content="Drop a pin in Texas: how often does a Phase I search find a listed site?">
+<meta property="og:description" content="120,000 random sites, six cities, public TCEQ and EPA records, ASTM E1527-21 search distances.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="assets/app.css?v=__VERSION__">
+</head>
+<body>
+
+<header class="hero">
+  <div id="map" class="hero-map" aria-label="Map of the selected city"></div>
+
+  <section class="hero-panel" aria-live="polite">
+    <p class="kicker">Monte Carlo study of Texas' six largest cities</p>
+    <h1>Drop a pin anywhere in <span id="h-city">Houston</span>.</h1>
+    <p class="lede"><strong id="h-pct" class="pct">–</strong> of the time, a Phase I database search at that spot would list at least one environmental site within the ASTM search distance.</p>
+
+    <figure class="waffle-fig">
+      <div id="waffle" class="waffle" role="img" aria-label="The first 100 simulated sites"></div>
+      <figcaption>The first 100 of <span id="h-n">20,000</span> random sites in <span class="h-city2">Houston</span>. <span class="dot-key hit"></span> at least one listing <span class="dot-key miss"></span> none.</figcaption>
+    </figure>
+
+    <div class="counter" id="counter" aria-hidden="true"><span id="c-n">0</span> sites dropped · <span id="c-hit">0</span> with a listing</div>
+  </section>
+
+  <nav class="city-tabs" id="city-tabs" aria-label="Choose a city"></nav>
+
+  <div class="layer-box" role="group" aria-label="Map layers">
+    <label><input type="checkbox" id="lyr-hex" checked> Exposure grid</label>
+    <label><input type="checkbox" id="lyr-dots" checked> Random sites</label>
+    <label><input type="checkbox" id="lyr-rec"> Listed sites</label>
+    <div class="legend" id="legend"></div>
+  </div>
+</header>
+
+<main>
+  <section class="band" id="ranking-sec">
+    <div class="band-text">
+      <h2>Some cities are harder to screen than others</h2>
+      <p>Share of the city's land that sits inside the ASTM search distance of at least one listed site. The whiskers show the 95&nbsp;% confidence interval of the simulation. Click a city to explore it.</p>
+    </div>
+    <div class="chart" id="ch-ranking"></div>
+  </section>
+
+  <section class="band split" id="detail-sec">
+    <div class="band-text">
+      <h2>Inside <span class="h-city2">Houston</span></h2>
+      <p id="detail-lede"></p>
+      <dl class="facts" id="facts"></dl>
+    </div>
+    <div class="chart-stack">
+      <figure class="chart-fig">
+        <figcaption><h3>How close is the nearest listed site?</h3><p>Share of random sites with a listed site within each distance. Dashed lines mark the ¼ and ½ mile ASTM search distances.</p></figcaption>
+        <div class="chart" id="ch-cdf"></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band two-up">
+    <figure class="chart-fig">
+      <figcaption><h3>How many listings would the report carry?</h3><p>Records inside the search distance, per random site in <span class="h-city2">Houston</span>.</p></figcaption>
+      <div class="chart" id="ch-hist"></div>
+    </figure>
+    <figure class="chart-fig">
+      <figcaption><h3>Which databases drive it</h3><p>Share of random sites with at least one record from each database, at that database's ASTM distance.</p></figcaption>
+      <div class="chart" id="ch-db"></div>
+    </figure>
+  </section>
+
+  <section class="band split method-sec" id="method">
+    <div class="band-text">
+      <h2>How the simulation works</h2>
+      <ol class="steps">
+        <li><strong>Draw the city.</strong> City limits come from the U.S. Census (TIGERweb). Every city is projected onto a local flat grid in miles.</li>
+        <li><strong>Drop random sites.</strong> <span id="m-n">20,000</span> points per city, uniformly inside the city limits (rejection sampling, fixed seed <span id="m-seed">1527</span>, so anyone can reproduce the result).</li>
+        <li><strong>Run the database search.</strong> For each point, count the public records inside the minimum search distance that ASTM E1527-21 sets for each database: 1 mile for Superfund NPL and State Superfund, ½ mile for leaking tanks and cleanup programs, ¼ mile for dry cleaners.</li>
+        <li><strong>Measure the uncertainty.</strong> The share of points with a listing estimates the share of the city's area. Its 95&nbsp;% Wilson interval narrows as 1/√n, which the chart on the right shows.</li>
+      </ol>
+      <p class="verified" id="verified"></p>
+      <h3 class="caveat-h">What this is not</h3>
+      <p class="caveat">It is not a site assessment and says nothing about any specific property. Random points include parks, lakes and highways, not only parcels. Only nine public point databases are used; a full Phase I search covers more (RCRA generators, registered tanks, spills, and others), so every share here is a <em>lower bound</em>. Closed leaking-tank cases are counted because a Phase I report lists them too. Agency coordinates can be off by tens of feet.</p>
+    </div>
+    <figure class="chart-fig">
+      <figcaption><h3>The estimate settles as sites are added</h3><p>Running estimate for <span class="h-city2">Houston</span>, with its 95&nbsp;% confidence band. Log scale.</p></figcaption>
+      <div class="chart" id="ch-conv"></div>
+    </figure>
+  </section>
+
+  <section class="band">
+    <details class="table-view">
+      <summary>Show every number as a table</summary>
+      <div id="tables"></div>
+    </details>
+  </section>
+
+  <section class="cta">
+    <div>
+      <h2>Screening a specific property in Texas?</h2>
+      <p>Send the address. You get back a first-look radius map of the same public records, checked against TCEQ and EPA, within 48 hours. Free.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn" href="mailto:integrity.innovate@gmail.com?subject=First-look%20radius%20map">Email an address</a>
+      <a class="btn ghost" href="https://coriosdialetheia.github.io/texas-site-screening/">See a sample map</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Made by <a href="https://www.linkedin.com/in/victor-quintero-es/">Victor Quintero</a>, physics student. Open-source code, standard-library Python, free public data.</p>
+  <p id="sources"></p>
+</footer>
+
+<div id="tip" class="tip" role="status"></div>
+
+<script>window.SUMMARY = __SUMMARY__;</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="assets/app.js?v=__VERSION__"></script>
+</body>
+</html>
