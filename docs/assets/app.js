@@ -156,7 +156,7 @@
 
   // ------------------------------------------------------------------ SVG helpers
   // charts are drawn at their on-screen width so 12px text stays 12px on phones
-  const cw = (id, fallback) => Math.round($(id).clientWidth || fallback);
+  const cw = (id, fallback) => Math.max(300, Math.round($(id).clientWidth || fallback));
   function svgEl(w, h, inner) { return `<svg viewBox="0 0 ${w} ${h}" role="img">${inner}</svg>`; }
   function niceTicks(max, n) { const step = max / n; return Array.from({ length: n + 1 }, (_, i) => i * step); }
   function bindTips(root) {
@@ -343,6 +343,26 @@
     return loaded[id];
   }
 
+  // Frame a city: zoom computed by hand and clamped, so a container measured mid-layout
+  // can never send the map to street level. Asymmetric padding keeps the city clear of the panels.
+  function fitCity(b) {
+    const el = $("map"), W = el.clientWidth || 1000, H = el.clientHeight || 620;
+    const mid = W > 720, box = el.getBoundingClientRect();
+    const pad = { l: 12, r: 12, t: 30, b: mid ? 80 : 30 };
+    if (mid) {  // keep the city clear of the floating panel (left) and the layer box (right)
+      pad.l = document.querySelector(".hero-panel").getBoundingClientRect().right - box.left + 16;
+      pad.r = box.right - document.querySelector(".layer-box").getBoundingClientRect().left + 16;
+      if (W - pad.l - pad.r < 320) pad.r = 30;
+      if (W - pad.l - pad.r < 320) pad.l = 30;
+    }
+    const availW = Math.max(200, W - pad.l - pad.r), availH = Math.max(200, H - pad.t - pad.b);
+    const p0 = map.project(b.getNorthWest(), 0), p1 = map.project(b.getSouthEast(), 0);
+    const z = Math.log2(Math.min(availW / Math.max(1e-9, p1.x - p0.x), availH / Math.max(1e-9, p1.y - p0.y)));
+    const zoom = Math.max(7, Math.min(12.5, Math.floor((isFinite(z) ? z : 9) * 4) / 4));
+    const c = map.project(b.getCenter(), zoom).subtract(L.point((pad.l - pad.r) / 2, (pad.t - pad.b) / 2));
+    map.setView(map.unproject(c, zoom), zoom, { animate: false });
+  }
+
   function selectCity(id) {
     current = id;
     const c = cityById[id];
@@ -356,8 +376,7 @@
       if (current !== id) return;
       const b = L.latLngBounds(d.boundary.flat());
       map.invalidateSize();
-      const mw = map.getSize().x, wide = mw >= 1100, mid = mw > 720;
-      map.fitBounds(b, { paddingTopLeft: [wide ? 480 : mid ? 40 : 10, 30], paddingBottomRight: [wide ? 250 : mid ? 40 : 10, 80], animate: false });
+      fitCity(b);
       buildLayers(c, d);
       waffle(d);
       rain(d);
