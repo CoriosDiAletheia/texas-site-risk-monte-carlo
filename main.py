@@ -40,7 +40,8 @@ def main(argv=None):
     vfile = config.PROCESSED / "validation.json"
     if vfile.exists():
         v = json.loads(vfile.read_text(encoding="utf-8"))
-        results["validation"] = {"identical": v["identical"], "total": v["total"], "max_abs_diff": v["max_abs_diff"]}
+        results["validation"] = {"identical": v["identical"], "total": v["total"], "max_abs_diff": v["max_abs_diff"],
+                                 "nonzero": sum(1 for r in v["checks"] if r[4] or r[5])}
     results["settings"] = {"points_per_city": config.N_POINTS, "seed": config.SEED, "hex_mi": config.HEX_MI}
     config.PROCESSED.mkdir(parents=True, exist_ok=True)
     summary = {k: v for k, v in results.items() if k != "cities"}
@@ -53,8 +54,8 @@ def main(argv=None):
     print(f"\nDone in {time.time() - t0:.0f} s.")
     print(f"  Page:    {page}")
     print(f"  Summary: {config.PROCESSED / 'summary.json'}")
-    print(f"  Across {len(results['cities'])} cities, {results['pooled_p_any']:.1%} of the land sits within "
-          f"ASTM search distance of at least one listed site.")
+    print(f"  Across {len(results['cities'])} cities, {results['pooled_p_any']:.1%} of the area sits within "
+          f"search distance of at least one listed site.")
     if args.open:
         webbrowser.open(page.as_uri())
 

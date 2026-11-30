@@ -2,8 +2,7 @@
 
 For each city we drop N random points uniformly inside the city limits. Each point is a
 hypothetical property. For every point we count the agency records that fall inside the
-ASTM E1527-21 minimum search distance of each database, exactly as a Phase I ESA database
-search would, and record the distance to the nearest record.
+search distance set for each database in config.py, in the style of a Phase I ESA database search, and record the distance to the nearest record.
 
 Because the points are independent and uniform, the share of points with >= 1 record is an
 unbiased estimate of the share of the city's AREA that sits within search distance of a
@@ -21,7 +20,7 @@ COUNT_BINS = [(0, 0, "0"), (1, 1, "1"), (2, 2, "2"), (3, 4, "3â€“4"), (5, 9, "5â
 
 
 def _listings(x, y, idx, rec_db, rec_open):
-    """Per-database counts inside ASTM distance + nearest distance per database (<= 1 mi)."""
+    """Per-database counts inside search distance + nearest distance per database (<= 1 mi)."""
     counts = dict.fromkeys(DBS, 0)
     nearest = dict.fromkeys(DBS, math.inf)
     open_lpst = 0
@@ -112,7 +111,7 @@ def run_city(city, geom, records, seed):
             peak = hexes[-1]
 
     p_any = wilson(hits_any, n)
-    area_sqmi = geom["aland_m2"] / 2_589_988.11
+    area_sqmi = (geom["aland_m2"] + geom["awater_m2"]) / 2_589_988.11  # total area: points can fall on water
     in_city = [r for r, x, y in recs if poly.contains(x, y)]
     return {
         "id": city["id"], "name": city["name"],
@@ -147,7 +146,7 @@ def run_all(cities_geom, records, progress=print):
         progress(f"  simulating {c['name']} ({config.N_POINTS:,} random sites) ...")
         results.append(run_city(c, cities_geom[c["name"]], records, config.SEED + i))
         r = results[-1]
-        progress(f"    -> {r['p_any'][0]:.1%} of the city within ASTM distance of >= 1 record "
+        progress(f"    -> {r['p_any'][0]:.1%} of the city within search distance of >= 1 record "
                  f"(95% CI {r['p_any'][1]:.1%}-{r['p_any'][2]:.1%}), {len(r['hexes']):,} hexagons")
     w = sum(r["area_sqmi"] for r in results)
     pooled = sum(r["p_any"][0] * r["area_sqmi"] for r in results) / w

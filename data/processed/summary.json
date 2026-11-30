@@ -1,13 +1,13 @@
 {
-  "pooled_p_any": 0.5549,
-  "pooled_p_lpst": 0.52464,
-  "total_area_sqmi": 2425.2,
+  "pooled_p_any": 0.55815,
+  "pooled_p_lpst": 0.52754,
+  "total_area_sqmi": 2521.4,
   "total_points": 120000,
   "sources": {
     "Census TIGERweb (city limits)": "2026-11-28",
     "TCEQ Leaking petroleum storage tank (LPST)": "2026-11-28",
     "TCEQ Texas State Superfund": "2026-11-28",
-    "TCEQ Industrial & hazardous waste corrective action": "2026-11-28",
+    "TCEQ Permitted industrial & hazardous waste facility (IHW)": "2026-11-28",
     "TCEQ Voluntary Cleanup Program (VCP)": "2026-11-28",
     "TCEQ Innocent Owner/Operator Program (IOP)": "2026-11-28",
     "TCEQ Brownfield site assessment": "2026-11-28",
@@ -45,8 +45,8 @@
       "source": "TCEQ"
     },
     "IHW": {
-      "label": "Industrial & hazardous waste corrective action",
-      "short": "IHW corrective action",
+      "label": "Permitted industrial & hazardous waste facility (IHW)",
+      "short": "IHW permitted",
       "color": "#f87171",
       "astm_mi": 0.5,
       "source": "TCEQ"
@@ -94,7 +94,8 @@
   "validation": {
     "identical": 54,
     "total": 54,
-    "max_abs_diff": 0
+    "max_abs_diff": 0,
+    "nonzero": 18
   },
   "settings": {
     "points_per_city": 20000,
@@ -105,7 +106,7 @@
     {
       "id": "houston",
       "name": "Houston",
-      "area_sqmi": 640.8,
+      "area_sqmi": 672.0,
       "acceptance": 0.2847,
       "n": 20000,
       "p_any": [
@@ -519,7 +520,7 @@
         "DRYCLEANER": 141
       },
       "lpst_open_in_city": 123,
-      "density_per_sqmi": 7.29,
+      "density_per_sqmi": 6.95,
       "peak_hex": [
         29.74816,
         -95.37166,
@@ -531,7 +532,7 @@
     {
       "id": "san-antonio",
       "name": "San Antonio",
-      "area_sqmi": 506.7,
+      "area_sqmi": 512.5,
       "acceptance": 0.3802,
       "n": 20000,
       "p_any": [
@@ -945,7 +946,7 @@
         "DRYCLEANER": 7
       },
       "lpst_open_in_city": 26,
-      "density_per_sqmi": 3.61,
+      "density_per_sqmi": 3.57,
       "peak_hex": [
         29.42826,
         -98.48517,
@@ -957,7 +958,7 @@
     {
       "id": "dallas",
       "name": "Dallas",
-      "area_sqmi": 339.6,
+      "area_sqmi": 383.6,
       "acceptance": 0.4318,
       "n": 20000,
       "p_any": [
@@ -1371,7 +1372,7 @@
         "DRYCLEANER": 37
       },
       "lpst_open_in_city": 39,
-      "density_per_sqmi": 8.01,
+      "density_per_sqmi": 7.09,
       "peak_hex": [
         32.78877,
         -96.80243,
@@ -1383,7 +1384,7 @@
     {
       "id": "austin",
       "name": "Austin",
-      "area_sqmi": 324.8,
+      "area_sqmi": 331.3,
       "acceptance": 0.4427,
       "n": 20000,
       "p_any": [
@@ -1797,7 +1798,7 @@
         "DRYCLEANER": 12
       },
       "lpst_open_in_city": 7,
-      "density_per_sqmi": 2.98,
+      "density_per_sqmi": 2.92,
       "peak_hex": [
         30.26986,
         -97.74977,
@@ -1809,7 +1810,7 @@
     {
       "id": "fort-worth",
       "name": "Fort Worth",
-      "area_sqmi": 354.4,
+      "area_sqmi": 362.6,
       "acceptance": 0.3233,
       "n": 20000,
       "p_any": [
@@ -2223,7 +2224,7 @@
         "DRYCLEANER": 14
       },
       "lpst_open_in_city": 20,
-      "density_per_sqmi": 3.3,
+      "density_per_sqmi": 3.22,
       "peak_hex": [
         32.74488,
         -97.32896,
@@ -2235,7 +2236,7 @@
     {
       "id": "el-paso",
       "name": "El Paso",
-      "area_sqmi": 258.9,
+      "area_sqmi": 259.4,
       "acceptance": 0.3882,
       "n": 20000,
       "p_any": [
@@ -2649,7 +2650,7 @@
         "DRYCLEANER": 1
       },
       "lpst_open_in_city": 11,
-      "density_per_sqmi": 2.14,
+      "density_per_sqmi": 2.13,
       "peak_hex": [
         31.76662,
         -106.46987,

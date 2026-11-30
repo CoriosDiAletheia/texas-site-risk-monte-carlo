@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%226%22 fill=%22%234934ae%22/%3E%3C/svg%3E">
-<title>Drop a pin in Texas: how often does a Phase I search find a listed site?</title>
-<meta name="description" content="A Monte Carlo simulation of 120,000 random sites in Texas' six largest cities, measured against ASTM E1527-21 search distances with public TCEQ and EPA records.">
-<meta property="og:title" content="Drop a pin in Texas: how often does a Phase I search find a listed site?">
-<meta property="og:description" content="120,000 random sites, six cities, public TCEQ and EPA records, ASTM E1527-21 search distances.">
+<title>Drop a pin in Texas: how often does a Phase I-style search find a listed site?</title>
+<meta name="description" content="A Monte Carlo simulation of 120,000 random sites in Texas' six largest cities, scored with Phase I-style search distances on public TCEQ and EPA records.">
+<meta property="og:title" content="Drop a pin in Texas: how often does a Phase I-style search find a listed site?">
+<meta property="og:description" content="120,000 random sites, six cities, public TCEQ and EPA records, Phase I-style search distances.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://coriosdialetheia.github.io/texas-site-risk-monte-carlo/">
 <meta property="og:image" content="https://coriosdialetheia.github.io/texas-site-risk-monte-carlo/og.png">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1254">
-<meta property="og:image:alt" content="Drop a pin anywhere in Houston: 70% of the time a Phase I search finds a listed site. Ranking of six Texas cities and a hexagon map of Houston.">
+<meta property="og:image:alt" content="Drop a pin anywhere in Houston: 70% of the time a Phase I-style search finds a listed site. Ranking of six Texas cities and a hexagon map of Houston.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://coriosdialetheia.github.io/texas-site-risk-monte-carlo/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,7 +30,7 @@
   <section class="hero-panel" aria-live="polite">
     <p class="kicker">Monte Carlo study of Texas' six largest cities</p>
     <h1>Drop a pin anywhere in <span id="h-city">Houston</span>.</h1>
-    <p class="lede"><strong id="h-pct" class="pct">–</strong> of the time, a Phase I database search at that spot would list at least one environmental site within the ASTM search distance.</p>
+    <p class="lede"><strong id="h-pct" class="pct">–</strong> of the time, a Phase I-style search of nine public databases would list at least one site within its search distance.</p>
 
     <figure class="waffle-fig">
       <div id="waffle" class="waffle" role="img" aria-label="The first 100 simulated sites"></div>
@@ -54,7 +54,7 @@
   <section class="band" id="ranking-sec">
     <div class="band-text">
       <h2>Some cities are harder to screen than others</h2>
-      <p>Share of the city's land that sits inside the ASTM search distance of at least one listed site. The whiskers show the 95&nbsp;% confidence interval of the simulation. Click a city to explore it.</p>
+      <p>Share of the city's area, water included, that sits inside the search distance of at least one listed site. The whiskers show the 95&nbsp;% confidence interval of the simulation. Click a city to explore it.</p>
     </div>
     <div class="chart" id="ch-ranking"></div>
   </section>
@@ -67,7 +67,7 @@
     </div>
     <div class="chart-stack">
       <figure class="chart-fig">
-        <figcaption><h3>How close is the nearest listed site?</h3><p>Share of random sites with a listed site within each distance. Dashed lines mark the ¼ and ½ mile ASTM search distances.</p></figcaption>
+        <figcaption><h3>How close is the nearest listed site?</h3><p>Share of random sites with a listed site within each distance. Dashed lines mark the ¼ and ½ mile search distances.</p></figcaption>
         <div class="chart" id="ch-cdf"></div>
       </figure>
     </div>
@@ -79,7 +79,7 @@
       <div class="chart" id="ch-hist"></div>
     </figure>
     <figure class="chart-fig">
-      <figcaption><h3>Which databases drive it</h3><p>Share of random sites with at least one record from each database, at that database's ASTM distance.</p></figcaption>
+      <figcaption><h3>Which databases drive it</h3><p>Share of random sites with at least one record from each database, at that database's search distance.</p></figcaption>
       <div class="chart" id="ch-db"></div>
     </figure>
   </section>
@@ -90,12 +90,12 @@
       <ol class="steps">
         <li><strong>Draw the city.</strong> City limits come from the U.S. Census (TIGERweb). Every city is projected onto a local flat grid in miles.</li>
         <li><strong>Drop random sites.</strong> <span id="m-n">20,000</span> points per city, uniformly inside the city limits (rejection sampling, fixed seed <span id="m-seed">1527</span>, so anyone can reproduce the result).</li>
-        <li><strong>Run the database search.</strong> For each point, count the public records inside the minimum search distance that ASTM E1527-21 sets for each database: 1 mile for Superfund NPL and State Superfund, ½ mile for leaking tanks and cleanup programs, ¼ mile for dry cleaners.</li>
+        <li><strong>Run the database search.</strong> For each point, count the public records inside the search distance set for each database, modeled on ASTM E1527-21 practice: 1 mile for Superfund NPL and State Superfund, ½ mile for non-NPL Superfund, leaking tanks, cleanup programs and permitted waste facilities, ¼ mile for dry cleaners.</li>
         <li><strong>Measure the uncertainty.</strong> The share of points with a listing estimates the share of the city's area. Its 95&nbsp;% Wilson interval narrows as 1/√n, which the chart on the right shows.</li>
       </ol>
       <p class="verified" id="verified"></p>
       <h3 class="caveat-h">What this is not</h3>
-      <p class="caveat">It is not a site assessment and says nothing about any specific property. Random points include parks, lakes and highways, not only parcels. Only nine public point databases are used; a full Phase I search covers more (RCRA generators, registered tanks, spills, and others), so every share here is a <em>lower bound</em>. Closed leaking-tank cases are counted because a Phase I report lists them too. Agency coordinates can be off by tens of feet.</p>
+      <p class="caveat">It is not a site assessment and says nothing about any specific property. The distances were not checked line by line against the ASTM standard, and some Texas lists may not be named in it. Random points include parks, lakes and highways, not only parcels. Only nine public point databases are used; a full Phase I search covers more (RCRA generators, registered tanks, spills, and others), so the shares would only grow with more lists. Closed leaking-tank cases are counted because a Phase I report lists them too. Agency coordinates can be off by tens of feet.</p>
     </div>
     <figure class="chart-fig">
       <figcaption><h3>The estimate settles as sites are added</h3><p>Running estimate for <span class="h-city2">Houston</span>, with its 95&nbsp;% confidence band. Log scale.</p></figcaption>

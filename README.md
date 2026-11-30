@@ -1,10 +1,10 @@
 # Drop a pin in Texas
 
 **How often does a Phase I database search find a listed environmental site?**
-A Monte Carlo simulation of 120,000 random sites in Texas' six largest cities, scored against
-ASTM E1527-21 minimum search distances with public TCEQ and EPA records.
+A Monte Carlo simulation of 120,000 random sites in Texas' six largest cities, scored with
+Phase I-style search distances on public TCEQ and EPA records.
 
-| City | Land within ASTM distance of ≥ 1 listed site | 95 % CI | Leaking tanks alone (½ mi) |
+| City | Area (water included) within search distance of ≥ 1 listed site | 95 % CI | Leaking tanks alone (½ mi) |
 |---|---|---|---|
 | Houston | 70.1 % | 69.5–70.7 % | 66.9 % |
 | Dallas | 67.7 % | 67.0–68.3 % | 62.7 % |
@@ -19,11 +19,11 @@ Leaking petroleum storage tanks drive most of it: they alone put 37–67 % of ea
 ## What it does
 
 1. Downloads city limits (U.S. Census TIGERweb) and nine public point databases: TCEQ leaking
-   petroleum tanks (with open/closed status), State Superfund, IHW corrective action, Voluntary
+   petroleum tanks (with open/closed status), State Superfund, permitted IHW facilities, Voluntary
    Cleanup, Innocent Owner/Operator, Brownfields, Dry Cleaner remediation, plus EPA SEMS (Superfund
    NPL and non-NPL).
 2. Drops 20,000 uniform random points inside each city (rejection sampling, fixed seed 1527).
-3. For each point, counts the records inside each database's ASTM search distance
+3. For each point, counts the records inside each database's search distance
    (1 mi NPL and State Superfund, ½ mi tanks and cleanup programs, ¼ mi dry cleaners).
 4. Reports the share of points with ≥ 1 listing (= share of the city's area) with a 95 % Wilson
    interval, distance-to-nearest curves, listings-per-site histograms, per-database shares, a
@@ -33,8 +33,9 @@ Leaking petroleum storage tanks drive most of it: they alone put 37–67 % of ea
 ## Validation
 
 `validate.py` picks 18 spots (the busiest hexagon and two random sites per city) and compares the
-project's counts with counts made server-side by TCEQ's own ArcGIS service. Last run: **54 of 54
-identical**.
+project's counts with counts made server-side by TCEQ's own ArcGIS service. Last run: 54 of 54 matched,
+**18 of them with at least one record to count** (the other 36 were zero on both sides). Both sides use
+TCEQ's records, so this tests the counting, not the accuracy of the data.
 
 ## Run it
 
@@ -51,10 +52,14 @@ The page works opened straight from disk, or served: `python -m http.server -d d
 
 ## Limits
 
+Distances are modeled on ASTM E1527-21 practice but were not checked line by line against the standard,
+and some Texas lists (IOP, dry cleaners, IHW permits) may not be named in it. IHW counts every facility in
+TCEQ's permit layer, including a few revoked or expired permits.
+
 This is not a site assessment and says nothing about any specific property. Random points include
 parks, lakes and highways, not only parcels. Only nine public databases are used; a full Phase I
-search covers more (RCRA generators, registered tanks, spills and others), so every share here is a
-**lower bound**. Closed leaking-tank cases are counted because a Phase I report lists them too.
+search covers more (RCRA generators, registered tanks, spills and others), so the shares would only
+grow with more lists. Closed leaking-tank cases are counted because a Phase I report lists them too.
 Agency coordinates can be off by tens of feet. Distances use a local flat projection per city
 (error below 0.5 %).
 
@@ -64,7 +69,7 @@ Agency coordinates can be off by tens of feet. Distances use a local flat projec
 main.py            run everything
 validate.py        independent check against TCEQ's server
 sitrisk/
-  config.py        cities, databases, ASTM distances, simulation settings
+  config.py        cities, databases, search distances, simulation settings
   fetch.py         downloads and caches public data (data/raw/)
   geo.py           projection, point-in-polygon, grid index, hexagons, Wilson interval
   simulate.py      the Monte Carlo

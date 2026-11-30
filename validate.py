@@ -1,7 +1,8 @@
-"""Independent check of the simulation's distance math.
+"""Check of the simulation's distance math against TCEQ's map server (same source data, so it
+tests the counting, not the accuracy of the records).
 
 Picks spots in every city (the busiest hexagon plus random ones), asks TCEQ's own ArcGIS
-server to count records within the ASTM distance (server-side geodesic buffer), and compares
+server to count records within the search distance (server-side geodesic buffer), and compares
 with the count this project computes from its cached copy. Run after main.py:
 
     python validate.py

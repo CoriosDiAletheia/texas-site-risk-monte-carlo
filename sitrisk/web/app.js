@@ -78,7 +78,7 @@
         renderer, stroke: true, color: "#ffffff", weight: 0.6, opacity: b < 0 ? 0 : 0.7,
         fillColor: b < 0 ? "#ffffff" : RAMP[b], fillOpacity: b < 0 ? 0.0 : 0.72,
       });
-      poly.bindTooltip(`<b>${tot} listing${tot === 1 ? "" : "s"}</b> within ASTM distance of this spot<br><span class="t-sub">${lp} of them leaking-tank cases</span>`,
+      poly.bindTooltip(`<b>${tot} listing${tot === 1 ? "" : "s"}</b> within search distance of this spot<br><span class="t-sub">${lp} of them leaking-tank cases</span>`,
         { sticky: true, className: "hex-tip", direction: "top", offset: [0, -8] });
       hexLayer.addLayer(poly);
     });
@@ -106,7 +106,7 @@
   function drawLegend() {
     let h = "";
     if ($("lyr-hex").checked) {
-      h += `<div class="lg-block"><div class="lg-title">Listings within ASTM distance</div><div class="ramp">${RAMP.map((c) => `<span style="background:${c}"></span>`).join("")}</div><div class="ramp-labels"><span>1</span><span>4</span><span>13</span><span>50+</span></div></div>`;
+      h += `<div class="lg-block"><div class="lg-title">Listings within search distance</div><div class="ramp">${RAMP.map((c) => `<span style="background:${c}"></span>`).join("")}</div><div class="ramp-labels"><span>1</span><span>4</span><span>13</span><span>50+</span></div></div>`;
     }
     if ($("lyr-dots").checked) {
       h += `<div class="lg-block lg-cats"><div><i style="background:#15212a"></i>Random site, ≥ 1 listing</div><div><i style="background:#fff;box-shadow:inset 0 0 0 1.5px #9aa5ad"></i>Random site, none</div></div>`;
@@ -175,7 +175,7 @@
     g += `<g class="axis">${[0, .25, .5, .75, 1].map((t) => `<text x="${x(t)}" y="${H - 4}" text-anchor="middle">${pct(t)}</text>`).join("")}</g>`;
     rows.forEach((c, i) => {
       const y = i * rowH, [p, lo, hi] = c.p_any, bh = 16, by = y + (rowH - bh) / 2 - 3;
-      const tipTxt = `<b>${c.name}</b><br>${pct(p, 1)} of the city's land <span class="t-sub">(95% CI ${pct(lo, 1)}–${pct(hi, 1)})</span><br>${fmt(c.n)} random sites`;
+      const tipTxt = `<b>${c.name}</b><br>${pct(p, 1)} of the city's area <span class="t-sub">(95% CI ${pct(lo, 1)}–${pct(hi, 1)})</span><br>${fmt(c.n)} random sites`;
       g += `<g class="row${current === c.id ? " sel" : ""}" data-city="${c.id}" data-tip="${attr(tipTxt)}" tabindex="0" role="button" aria-label="${c.name}: ${pct(p, 1)}">
         <rect class="row-bg" x="0" y="${y + 2}" width="${W}" height="${rowH - 8}" rx="8" fill="transparent"/>
         <text class="lbl-ink" x="10" y="${by + bh - 3}">${c.name}</text>
@@ -258,7 +258,7 @@
     rows.forEach(({ k, v }, i) => {
       const y = i * rowH, bh = 12, by = y + (rowH - bh) / 2;
       const d = DB[k];
-      g += `<g data-tip="${attr(`<b>${esc(d.label)}</b><br>${pct(v[0], 1)} of random sites <span class="t-sub">(95% CI ${pct(v[1], 1)}–${pct(v[2], 1)})</span><br>ASTM distance: ${d.astm_mi} mi, source ${d.source}`)}">
+      g += `<g data-tip="${attr(`<b>${esc(d.label)}</b><br>${pct(v[0], 1)} of random sites <span class="t-sub">(95% CI ${pct(v[1], 1)}–${pct(v[2], 1)})</span><br>Search distance: ${d.astm_mi} mi, source ${d.source}`)}">
         <rect x="0" y="${y}" width="${W}" height="${rowH}" fill="transparent"/>
         <text class="lbl-ink" x="0" y="${by + 10}" style="font-weight:500">${esc(d.short)} <tspan fill="var(--muted)" font-size="11.5">${d.astm_mi} mi</tspan></text>
         <path d="${rounded(x(0), by, Math.max(2, x(v[0]) - x(0)), bh, 4)}" fill="var(--accent)"/>
@@ -316,9 +316,9 @@
   }
 
   function drawTables() {
-    let h = `<table><caption>All cities</caption><thead><tr><th>City</th><th>Land area (sq mi)</th><th>Share with ≥ 1 listing</th><th>95% CI</th><th>Avg. listings</th><th>Leaking tanks ½ mi</th><th>Open tank case ½ mi</th></tr></thead><tbody>`;
+    let h = `<table><caption>All cities</caption><thead><tr><th>City</th><th>Area incl. water (sq mi)</th><th>Share with ≥ 1 listing</th><th>95% CI</th><th>Avg. listings</th><th>Leaking tanks ½ mi</th><th>Open tank case ½ mi</th></tr></thead><tbody>`;
     S.cities.forEach((c) => (h += `<tr><td>${c.name}</td><td>${fmt(c.area_sqmi)}</td><td>${pct(c.p_any[0], 1)}</td><td>${pct(c.p_any[1], 1)}–${pct(c.p_any[2], 1)}</td><td>${c.mean_listings.toFixed(2)}</td><td>${pct(c.p_db.LPST[0], 1)}</td><td>${pct(c.p_open_lpst[0], 1)}</td></tr>`));
-    h += `</tbody></table><table><caption>Share of random sites with ≥ 1 record, by database</caption><thead><tr><th>Database (ASTM distance)</th>${S.cities.map((c) => `<th>${c.name}</th>`).join("")}</tr></thead><tbody>`;
+    h += `</tbody></table><table><caption>Share of random sites with ≥ 1 record, by database</caption><thead><tr><th>Database (search distance)</th>${S.cities.map((c) => `<th>${c.name}</th>`).join("")}</tr></thead><tbody>`;
     ORDER.forEach((k) => (h += `<tr><td>${esc(DB[k].label)} (${DB[k].astm_mi} mi)</td>${S.cities.map((c) => `<td>${pct(c.p_db[k][0], 1)}</td>`).join("")}</tr>`));
     h += `</tbody></table>`;
     $("tables").innerHTML = h;
@@ -326,7 +326,7 @@
     $("m-n").textContent = fmt(S.settings.points_per_city);
     $("m-seed").textContent = S.settings.seed;
     const v = S.validation;
-    $("verified").innerHTML = v ? `<strong>Checked against the source.</strong> At ${v.total / 3} spots (the busiest hexagon and two random sites per city), the counts for leaking tanks, voluntary cleanups and dry cleaners were compared with counts made by TCEQ's own map server: ${v.identical} of ${v.total} identical.` : "";
+    $("verified").innerHTML = v ? `<strong>Checked against the source.</strong> At ${v.total / 3} spots (the busiest hexagon and two random sites per city), the counts for leaking tanks, voluntary cleanups and dry cleaners were compared with counts made by TCEQ's own map server: ${v.identical} of ${v.total} matched, ${v.nonzero} of them with at least one record to count. This tests the counting; both sides use TCEQ's records.` : "";
   }
 
   // ------------------------------------------------------------------ city switching
