@@ -1,0 +1,433 @@
+{
+ "points_per_city": 20000,
+ "replicates": 5,
+ "base_radius_mi": 0.5,
+ "cities": [
+  {
+   "id": "houston",
+   "name": "Houston",
+   "radius": {
+    "0.25": {
+     "share": [
+      0.3698,
+      0.36314,
+      0.37651
+     ],
+     "mean_count": 0.933
+    },
+    "0.5": {
+     "share": [
+      0.6691,
+      0.66255,
+      0.67559
+     ],
+     "mean_count": 3.668
+    },
+    "1.0": {
+     "share": [
+      0.87375,
+      0.86908,
+      0.87828
+     ],
+     "mean_count": 14.465
+    }
+   },
+   "position_error": {
+    "hit_share_unmoved": 0.6691,
+    "by_shift_ft": {
+     "50": {
+      "flip_share": 0.00542,
+      "flip_range": [
+       0.00515,
+       0.00575
+      ],
+      "count_changed_share": 0.07414,
+      "hit_share": 0.66902
+     },
+     "100": {
+      "flip_share": 0.01027,
+      "flip_range": [
+       0.0092,
+       0.01075
+      ],
+      "count_changed_share": 0.13136,
+      "hit_share": 0.66945
+     },
+     "250": {
+      "flip_share": 0.02319,
+      "flip_range": [
+       0.0211,
+       0.02455
+      ],
+      "count_changed_share": 0.24705,
+      "hit_share": 0.67269
+     },
+     "500": {
+      "flip_share": 0.04309,
+      "flip_range": [
+       0.0423,
+       0.04465
+      ],
+      "count_changed_share": 0.36055,
+      "hit_share": 0.67841
+     }
+    }
+   }
+  },
+  {
+   "id": "san-antonio",
+   "name": "San Antonio",
+   "radius": {
+    "0.25": {
+     "share": [
+      0.2404,
+      0.23453,
+      0.24637
+     ],
+     "mean_count": 0.615
+    },
+    "0.5": {
+     "share": [
+      0.48425,
+      0.47733,
+      0.49118
+     ],
+     "mean_count": 2.464
+    },
+    "1.0": {
+     "share": [
+      0.7246,
+      0.71837,
+      0.73075
+     ],
+     "mean_count": 9.842
+    }
+   },
+   "position_error": {
+    "hit_share_unmoved": 0.48425,
+    "by_shift_ft": {
+     "50": {
+      "flip_share": 0.00486,
+      "flip_range": [
+       0.00475,
+       0.005
+      ],
+      "count_changed_share": 0.04906,
+      "hit_share": 0.48465
+     },
+     "100": {
+      "flip_share": 0.00908,
+      "flip_range": [
+       0.00825,
+       0.0101
+      ],
+      "count_changed_share": 0.08793,
+      "hit_share": 0.48497
+     },
+     "250": {
+      "flip_share": 0.02234,
+      "flip_range": [
+       0.02115,
+       0.02315
+      ],
+      "count_changed_share": 0.16966,
+      "hit_share": 0.48799
+     },
+     "500": {
+      "flip_share": 0.04199,
+      "flip_range": [
+       0.041,
+       0.04325
+      ],
+      "count_changed_share": 0.2547,
+      "hit_share": 0.49418
+     }
+    }
+   }
+  },
+  {
+   "id": "dallas",
+   "name": "Dallas",
+   "radius": {
+    "0.25": {
+     "share": [
+      0.3207,
+      0.31427,
+      0.3272
+     ],
+     "mean_count": 0.886
+    },
+    "0.5": {
+     "share": [
+      0.62745,
+      0.62073,
+      0.63413
+     ],
+     "mean_count": 3.55
+    },
+    "1.0": {
+     "share": [
+      0.87145,
+      0.86674,
+      0.87602
+     ],
+     "mean_count": 14.203
+    }
+   },
+   "position_error": {
+    "hit_share_unmoved": 0.62745,
+    "by_shift_ft": {
+     "50": {
+      "flip_share": 0.00523,
+      "flip_range": [
+       0.0048,
+       0.0057
+      ],
+      "count_changed_share": 0.07236,
+      "hit_share": 0.6278
+     },
+     "100": {
+      "flip_share": 0.01047,
+      "flip_range": [
+       0.0101,
+       0.01095
+      ],
+      "count_changed_share": 0.12628,
+      "hit_share": 0.62788
+     },
+     "250": {
+      "flip_share": 0.02565,
+      "flip_range": [
+       0.02515,
+       0.0262
+      ],
+      "count_changed_share": 0.23262,
+      "hit_share": 0.63224
+     },
+     "500": {
+      "flip_share": 0.04968,
+      "flip_range": [
+       0.04815,
+       0.05065
+      ],
+      "count_changed_share": 0.34489,
+      "hit_share": 0.64069
+     }
+    }
+   }
+  },
+  {
+   "id": "austin",
+   "name": "Austin",
+   "radius": {
+    "0.25": {
+     "share": [
+      0.18465,
+      0.17933,
+      0.19009
+     ],
+     "mean_count": 0.433
+    },
+    "0.5": {
+     "share": [
+      0.38785,
+      0.38112,
+      0.39462
+     ],
+     "mean_count": 1.753
+    },
+    "1.0": {
+     "share": [
+      0.63885,
+      0.63217,
+      0.64548
+     ],
+     "mean_count": 6.987
+    }
+   },
+   "position_error": {
+    "hit_share_unmoved": 0.38785,
+    "by_shift_ft": {
+     "50": {
+      "flip_share": 0.00363,
+      "flip_range": [
+       0.0029,
+       0.00405
+      ],
+      "count_changed_share": 0.03535,
+      "hit_share": 0.38842
+     },
+     "100": {
+      "flip_share": 0.00749,
+      "flip_range": [
+       0.007,
+       0.0086
+      ],
+      "count_changed_share": 0.06377,
+      "hit_share": 0.38848
+     },
+     "250": {
+      "flip_share": 0.01874,
+      "flip_range": [
+       0.01775,
+       0.0205
+      ],
+      "count_changed_share": 0.12533,
+      "hit_share": 0.38917
+     },
+     "500": {
+      "flip_share": 0.03523,
+      "flip_range": [
+       0.03355,
+       0.03665
+      ],
+      "count_changed_share": 0.19147,
+      "hit_share": 0.3948
+     }
+    }
+   }
+  },
+  {
+   "id": "fort-worth",
+   "name": "Fort Worth",
+   "radius": {
+    "0.25": {
+     "share": [
+      0.2165,
+      0.21085,
+      0.22226
+     ],
+     "mean_count": 0.509
+    },
+    "0.5": {
+     "share": [
+      0.46175,
+      0.45485,
+      0.46867
+     ],
+     "mean_count": 2.014
+    },
+    "1.0": {
+     "share": [
+      0.73455,
+      0.72839,
+      0.74062
+     ],
+     "mean_count": 8.201
+    }
+   },
+   "position_error": {
+    "hit_share_unmoved": 0.46175,
+    "by_shift_ft": {
+     "50": {
+      "flip_share": 0.00503,
+      "flip_range": [
+       0.00435,
+       0.0054
+      ],
+      "count_changed_share": 0.04279,
+      "hit_share": 0.462
+     },
+     "100": {
+      "flip_share": 0.00979,
+      "flip_range": [
+       0.0094,
+       0.0103
+      ],
+      "count_changed_share": 0.07686,
+      "hit_share": 0.46216
+     },
+     "250": {
+      "flip_share": 0.023,
+      "flip_range": [
+       0.0216,
+       0.0255
+      ],
+      "count_changed_share": 0.1525,
+      "hit_share": 0.46615
+     },
+     "500": {
+      "flip_share": 0.04323,
+      "flip_range": [
+       0.04195,
+       0.04405
+      ],
+      "count_changed_share": 0.23044,
+      "hit_share": 0.47212
+     }
+    }
+   }
+  },
+  {
+   "id": "el-paso",
+   "name": "El Paso",
+   "radius": {
+    "0.25": {
+     "share": [
+      0.1661,
+      0.16101,
+      0.17132
+     ],
+     "mean_count": 0.354
+    },
+    "0.5": {
+     "share": [
+      0.369,
+      0.36234,
+      0.37571
+     ],
+     "mean_count": 1.431
+    },
+    "1.0": {
+     "share": [
+      0.5457,
+      0.53879,
+      0.55259
+     ],
+     "mean_count": 5.652
+    }
+   },
+   "position_error": {
+    "hit_share_unmoved": 0.369,
+    "by_shift_ft": {
+     "50": {
+      "flip_share": 0.00387,
+      "flip_range": [
+       0.00325,
+       0.00435
+      ],
+      "count_changed_share": 0.03092,
+      "hit_share": 0.36903
+     },
+     "100": {
+      "flip_share": 0.00733,
+      "flip_range": [
+       0.00675,
+       0.00775
+      ],
+      "count_changed_share": 0.05494,
+      "hit_share": 0.36995
+     },
+     "250": {
+      "flip_share": 0.01716,
+      "flip_range": [
+       0.01635,
+       0.0186
+      ],
+      "count_changed_share": 0.11211,
+      "hit_share": 0.37138
+     },
+     "500": {
+      "flip_share": 0.03229,
+      "flip_range": [
+       0.03075,
+       0.03325
+      ],
+      "count_changed_share": 0.17846,
+      "hit_share": 0.37565
+     }
+    }
+   }
+  }
+ ]
+}
