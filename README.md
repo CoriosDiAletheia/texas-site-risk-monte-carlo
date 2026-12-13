@@ -50,6 +50,42 @@ python validate.py        # checks the counts against TCEQ's server
 
 The page works opened straight from disk, or served: `python -m http.server -d docs`.
 
+## Follow-up analyses (December 2026)
+
+`python extras.py` runs them on the same cached data and writes `data/processed/lpst_lifetimes.json`
+and `data/processed/lpst_sensitivity.json`. Data downloaded on 28 November 2026.
+
+**How long does a leaking-tank case stay open?** Statewide TCEQ list, Kaplan-Meier estimate, so cases
+with no closure date yet count as still open instead of being ignored.
+
+| Reported | Cases | No closure date | Median time to closure | Still open after 5 years | after 10 years |
+|---|---|---|---|---|---|
+| 1985–1994 | 17,063 | 129 | 3.8 years | 43 % | 22 % |
+| 1995–2004 | 5,715 | 145 | 4.1 years | 44 % | 17 % |
+| 2005–2014 | 3,040 | 150 | 1.9 years | 22 % | 10 % |
+| 2015–2026 | 2,588 | 636 | 1.9 years | 22 % | 12 % |
+| All | 28,434 | 1,063 | 3.3 years | 40 % | 19 % |
+
+1,443 of 29,877 rows were left out: 1,356 have no report date, 86 close before they were reported and 1 is
+dated in the future. The data says nothing about why the periods differ.
+
+**How much does the search distance matter, and how much does a misplaced record matter?** Share of random
+sites with at least one leaking-tank case in range, and share whose ½-mile yes/no answer changes if every
+record is moved a fixed distance in a random direction (mean of 5 runs).
+
+| City | ¼ mi | ½ mi | 1 mi | Answer changes, 100 ft | Answer changes, 500 ft |
+|---|---|---|---|---|---|
+| Houston | 37.0 % | 66.9 % | 87.4 % | 1.0 % | 4.3 % |
+| Dallas | 32.1 % | 62.7 % | 87.1 % | 1.0 % | 5.0 % |
+| San Antonio | 24.0 % | 48.4 % | 72.5 % | 0.9 % | 4.2 % |
+| Fort Worth | 21.6 % | 46.2 % | 73.5 % | 1.0 % | 4.3 % |
+| Austin | 18.5 % | 38.8 % | 63.9 % | 0.7 % | 3.5 % |
+| El Paso | 16.6 % | 36.9 % | 54.6 % | 0.7 % | 3.2 % |
+
+The fixed shift is a what-if, not a measurement of how wrong the agency coordinates are.
+
+Tests (no downloads): `python -m unittest discover tests`
+
 ## Limits
 
 Distances are modeled on ASTM E1527-21 practice but were not checked line by line against the standard,
@@ -68,6 +104,8 @@ Agency coordinates can be off by tens of feet. Distances use a local flat projec
 ```
 main.py            run everything
 validate.py        independent check against TCEQ's server
+extras.py          follow-up analyses (case lifetimes, search distance, position error)
+tests/             offline unit tests
 sitrisk/
   config.py        cities, databases, search distances, simulation settings
   fetch.py         downloads and caches public data (data/raw/)
